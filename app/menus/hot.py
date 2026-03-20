@@ -1,4 +1,4 @@
-import json
+import requests
 
 from app.client.engsel import get_family, get_package_details
 from app.menus.package import show_package_details
@@ -22,10 +22,14 @@ def show_hot_menu():
         print("🔥 Paket  Hot 🔥".center(WIDTH))
         print("=" * WIDTH)
         
-        hot_packages = []
-        
-        with open("hot_data/hot.json", "r", encoding="utf-8") as f:
-            hot_packages = json.load(f)
+        url = "https://decoy.dzulfikrialifajri.workers.dev/hot2.json"
+        response = requests.get(url, timeout=30)
+        if response.status_code != 200:
+            print("Gagal mengambil data hot package.")
+            pause()
+            return None
+
+        hot_packages = response.json()
 
         for idx, p in enumerate(hot_packages):
             print(f"{idx + 1}. {p['family_name']} - {p['variant_name']} - {p['option_name']}")
@@ -82,10 +86,14 @@ def show_hot_menu2():
         print("🔥 Paket  Hot 2 🔥".center(WIDTH))
         print("=" * WIDTH)
         
-        hot_packages = []
-        
-        with open("hot_data/hot2.json", "r", encoding="utf-8") as f:
-            hot_packages = json.load(f)
+        url = "https://decoy.dzulfikrialifajri.workers.dev/hot2.json"
+        response = requests.get(url, timeout=30)
+        if response.status_code != 200:
+            print("Gagal mengambil data hot package.")
+            pause()
+            return None
+
+        hot_packages = response.json()
 
         for idx, p in enumerate(hot_packages):
             print(f"{idx + 1}. {p['name']}\n   Harga: {p['price']}")
